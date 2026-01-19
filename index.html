@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LenteAI | Lente IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #050505;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px var(--primary);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    </style>
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1393929298937545');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1393929298937545&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+
+    <!-- 3D Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Navbar -->
+    <nav class="p-6 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="text-2xl font-orbitron font-bold tracking-tighter">
+            <span class="text-white">Lente</span><span class="text-[#00f2ff]">AI</span>
+        </div>
+        <div class="hidden md:block text-sm text-gray-400">
+            <i class="fas fa-check-circle text-[#00f2ff] mr-2"></i> Ferramenta de uso imediato
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-12 pb-24 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-block px-4 py-1 mb-6 border border-purple-500/30 rounded-full bg-purple-500/10 text-purple-300 text-xs font-bold uppercase tracking-widest"
+                data-aos="fade-down">
+                Pare de sofrer para estudar
+            </div>
+            <h1 class="text-4xl md:text-7xl font-orbitron font-bold mb-6 leading-tight" data-aos="fade-up">
+                Todo mundo entende, <span class="gradient-text">menos você?</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+                A culpa não é sua, é do método tradicional. Destrave qualquer conteúdo complexo em segundos e nunca mais
+                se sinta perdido.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center" data-aos="zoom-in"
+                data-aos-delay="400">
+                <div class="flex flex-col items-center">
+                    <a href="#comprar"
+                        class="btn-glow bg-[#00f2ff] text-black font-bold px-8 py-4 rounded-full text-lg md:text-xl flex items-center gap-3 w-full md:w-auto justify-center">
+                        <span>QUERO APRENDER EM MINUTOS</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROBLEM SECTION -->
+    <section class="py-20 px-6 bg-black/40">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-3xl font-orbitron mb-16" data-aos="fade-up">Você se sente assim ao estudar?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-file-alt text-3xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">A Sensação de Atraso</h3>
+                    <p class="text-gray-400">Todo mundo avança e você continua travado no mesmo parágrafo.</p>
+                </div>
+                <div class="glass p-8 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-brain text-3xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">O "Branco" na Prova</h3>
+                    <p class="text-gray-400">Você estuda a noite toda, mas na hora H parece que nunca leu nada.</p>
+                </div>
+                <div class="glass p-8 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-clock text-3xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Cansaço Mental Extremo</h3>
+                    <p class="text-gray-400">Estudar vira uma luta. Você termina o dia exausto e sem aprender.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12 max-w-2xl mx-auto" data-aos="fade-up">
+                <p class="text-xl text-gray-300 font-medium">Se você balançou a cabeça para algum desses pontos, tenho
+                    uma boa notícia: <span class="text-[#00f2ff] font-bold">O problema não é sua capacidade. É o
+                        método.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" class="flex flex-col items-center text-center">
+                <h2 class="text-3xl md:text-5xl font-orbitron font-bold mb-6">Sua Nova Arma Secreta</h2>
+                <p class="text-gray-300 mb-6">A <strong>LenteAI</strong> não é um pacote de arquivos. É um
+                    <strong>Método de Pensamento</strong> via prompt. Ele transforma sua IA em um professor de elite que
+                    explica qualquer coisa de forma simples.
+                </p>
+
+                <div class="bg-white/5 p-4 rounded-lg border-l-4 border-[#00f2ff] mb-6 text-left shadow-lg">
+                    <p class="text-xs text-gray-500 uppercase mb-2 font-bold tracking-wider">ANTES (O texto que você
+                        ignora)</p>
+                    <p class="text-xs italic text-gray-400 mb-4 border-b border-white/10 pb-2">"A mitocôndria realiza
+                        fosforilação oxidativa via cadeia transportadora de elétrons para síntese de adenosina
+                        trifosfato..."</p>
+                    <p class="text-xs text-[#00f2ff] uppercase mb-2 font-bold tracking-wider">DEPOIS (Com LenteAI)</p>
+                    <p class="text-sm font-bold text-white leading-relaxed">"Imagine que a célula é uma cidade e a
+                        mitocôndria é a <span class='text-[#00f2ff]'>Usina de Energia</span>. Ela pega o 'combustível'
+                        (comida) e transforma em 'eletricidade' (ATP) para manter as luzes da cidade acesas."</p>
+                </div>
+
+                <ul class="space-y-4">
+                    <li class="flex items-center justify-center gap-3"><i
+                            class="fas fa-check-circle text-[#00f2ff]"></i> Analogias
+                        memoráveis</li>
+                    <li class="flex items-center justify-center gap-3"><i
+                            class="fas fa-check-circle text-[#00f2ff]"></i> Exemplos do
+                        mundo real</li>
+                    <li class="flex items-center justify-center gap-3"><i
+                            class="fas fa-check-circle text-[#00f2ff]"></i> Mini-resumos
+                        objetivos</li>
+                    <li class="flex items-center justify-center gap-3"><i
+                            class="fas fa-check-circle text-[#00f2ff]"></i> Glossário
+                        facilitado</li>
+                </ul>
+            </div>
+            <div class="glass p-2 relative floating" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800"
+                    alt="IA Visual" class="rounded-lg opacity-80">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="bg-black/80 p-4 border border-[#00f2ff] rounded text-xs font-mono">
+                        [PROMPT EXECUTANDO...]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="py-20 px-6 bg-zinc-900/50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-center text-3xl font-orbitron mb-12" data-aos="fade-up">Simples como 1, 2, 3</h2>
+            <div class="space-y-6">
+                <div class="glass p-6 flex gap-6 items-center" data-aos="fade-left">
+                    <div class="text-4xl font-bold text-[#00f2ff] opacity-50">01</div>
+                    <div>
+                        <h4 class="font-bold">Copie o Prompt Mestre</h4>
+                        <p class="text-gray-400">Você recebe o código pronto. É só copiar (Ctrl+C).</p>
+                    </div>
+                </div>
+                <div class="glass p-6 flex gap-6 items-center" data-aos="fade-left" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-[#00f2ff] opacity-50">02</div>
+                    <div>
+                        <h4 class="font-bold">Cole na sua IA</h4>
+                        <p class="text-gray-400">Funciona no ChatGPT, Gemini ou qualquer outra gratuita.</p>
+                    </div>
+                </div>
+                <div class="glass p-6 flex gap-6 items-center" data-aos="fade-left" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-[#00f2ff] opacity-50">03</div>
+                    <div>
+                        <h4 class="font-bold">Destrave Imediatamente</h4>
+                        <p class="text-gray-400">O conteúdo difícil vira uma explicação cristalina em segundos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="pt-10 pb-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center text-3xl font-orbitron mb-16" data-aos="fade-up">Pessoas comuns. Resultados rápidos.
+            </h2>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <!-- Lucas A -->
+                <div class="glass p-8" data-aos="fade-up">
+                    <i class="fas fa-quote-left text-3xl text-purple-500 mb-4 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6">"Eu travava completamente em <strong>Cálculo 3</strong>. Com a
+                        LenteAI, consegui visualizar as integrais como um processo real. Salvei meu semestre."</p>
+                    <div>
+                        <strong class="block text-[#00f2ff] font-bold">Lucas Martins</strong>
+                        <span class="text-sm text-gray-500">Engenharia Mecânica (UFPR)</span>
+                    </div>
+                </div>
+                <!-- Ana P -->
+                <div class="glass p-8" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-left text-3xl text-purple-500 mb-4 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6">"<strong>Direito Constitucional</strong> era complicado. A
+                        Lente transformou conceitos difíceis em situações do cotidiano. Ficou muito mais claro."</p>
+                    <div>
+                        <strong class="block text-[#00f2ff] font-bold">Ana Paula Ribeiro</strong>
+                        <span class="text-sm text-gray-500">Concurseira (Tribunais)</span>
+                    </div>
+                </div>
+                <!-- Felipe S -->
+                <div class="glass p-8" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-left text-3xl text-purple-500 mb-4 opacity-50"></i>
+                    <p class="text-gray-300 italic mb-6">"<strong>Ponteiros em C</strong> não entravam na cabeça. A
+                        explicação usando analogia de caixas de correio fez tudo clicar. Economizei horas."</p>
+                    <div>
+                        <strong class="block text-[#00f2ff] font-bold">Felipe Costa</strong>
+                        <span class="text-sm text-gray-500">Programador Júnior (Backend)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- O Padrão -->
+                <div class="glass p-8 flex flex-col items-center text-center" data-aos="fade-right">
+                    <h3 class="text-2xl font-orbitron mb-6">O padrão é sempre o mesmo</h3>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-center justify-center gap-3 text-gray-300"><i
+                                class="fas fa-check-circle text-[#00f2ff]"></i> Menos tempo tentando entender</li>
+                        <li class="flex items-center justify-center gap-3 text-gray-300 whitespace-nowrap"><i
+                                class="fas fa-check-circle text-[#00f2ff]"></i> Mais clareza logo na primeira leitura
+                        </li>
+                        <li class="flex items-center justify-center gap-3 text-gray-300"><i
+                                class="fas fa-check-circle text-[#00f2ff]"></i> Menos releitura inútil</li>
+                        <li class="flex items-center justify-center gap-3 text-gray-300"><i
+                                class="fas fa-check-circle text-[#00f2ff]"></i> Mais retenção real</li>
+                    </ul>
+                    <div class="pt-4 border-t-4 border-purple-500">
+                        <p class="text-white font-bold">Quem usa a LenteAI para estudar percebe a diferença já no
+                            primeiro uso.</p>
+                    </div>
+                </div>
+
+                <!-- Comentários Frequentes -->
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-orbitron mb-6">Comentários frequentes</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 p-4 rounded-lg rounded-bl-sm border border-white/10 text-gray-300">"Por
+                            que ninguém me mostrou isso antes?"</div>
+                        <div class="bg-white/5 p-4 rounded-lg rounded-bl-sm border border-white/10 text-gray-300">"Agora
+                            consigo explicar o assunto para outra pessoa."</div>
+                        <div class="bg-white/5 p-4 rounded-lg rounded-bl-sm border border-white/10 text-gray-300">
+                            "Finalmente consigo estudar sem me sentir burro."</div>
+                        <div class="bg-white/5 p-4 rounded-lg rounded-bl-sm border border-white/10 text-gray-300">"Valeu
+                            cada centavo."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT YOU RECEIVE -->
+    <section id="detalhes" class="pt-20 pb-0 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-center text-3xl font-orbitron mb-12" data-aos="fade-up">O que exatamente você recebe?</h2>
+            <div class="glass p-8 md:p-12" data-aos="zoom-in">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-[#00f2ff]">VOCÊ LEVA:</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span class="text-gray-300"><strong>O Prompt LenteAI Original:</strong> O código mestre
+                                    para copiar e colar.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span class="text-gray-300"><strong>Vídeo Tutorial Passo a Passo:</strong> Como usar e
+                                    adaptar para qualquer matéria.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span class="text-gray-300"><strong>Estrutura de Explicação Universal:</strong> O modelo
+                                    mental reutilizável para destravar qualquer assunto difícil, independente do
+                                    tema.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="border-t md:border-t-0 md:border-l border-white/10 pt-8 md:pt-0 md:pl-8">
+                        <h3 class="text-xl font-bold mb-6 text-red-500">O QUE NÃO É:</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1"></i>
+                                <span class="text-gray-400">Não é um curso longo e chato.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1"></i>
+                                <span class="text-gray-400">Não é mensalidade (pagamento único).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-times text-red-500 mt-1"></i>
+                                <span class="text-gray-400">Não é "mais um PDF" para acumular poeira digital.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Button removed for simpler funnel -->
+        </div>
+    </section>
+
+
+
+    <!-- PRICING -->
+    <section id="comprar" class="py-24 px-6 bg-gradient-to-b from-transparent to-purple-900/20">
+        <div class="max-w-md mx-auto">
+            <div class="glass p-10 text-center border-t-4 border-t-[#00f2ff]" data-aos="zoom-in">
+                <p class="text-sm text-gray-300 mb-6 leading-relaxed">Se destravar <strong>um único conceito
+                        difícil agora</strong>, o investimento já se paga.</p>
+
+                <div class="text-gray-500 line-through text-sm opacity-50">De R$ 39,90</div>
+                <div class="text-6xl font-bold mt-2 mb-8 font-orbitron">R$ 19,90</div>
+
+                <a href="https://pay.lowify.com.br/checkout?product_id=bZMEmI"
+                    class="block btn-glow bg-[#00f2ff] text-black font-black py-5 rounded-full text-xl mb-2">
+                    QUERO DESTRAVAR AGORA
+                </a>
+                <p class="text-xs text-gray-500 mb-4">Acesso imediato após o pagamento</p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center text-2xl font-orbitron mb-10">Dúvidas Frequentes</h2>
+            <div class="space-y-4">
+                <details class="glass p-4 cursor-pointer">
+                    <summary class="font-bold">Já uso ChatGPT, por que preciso disso?</summary>
+                    <p class="pt-4 text-gray-400 text-sm">O ChatGPT comum costuma falar muito e explicar pouco. Este
+                        prompt elimina o excesso e entrega clareza.</p>
+                </details>
+                <details class="glass p-4 cursor-pointer">
+                    <summary class="font-bold">Preciso entender de IA?</summary>
+                    <p class="pt-4 text-gray-400 text-sm">Zero. É literalmente copiar um texto e colar na conversa.
+                        Pronto.</p>
+                </details>
+                <details class="glass p-4 cursor-pointer">
+                    <summary class="font-bold">Funciona para Exatas?</summary>
+                    <p class="pt-4 text-gray-400 text-sm">Sim! Ele é excelente para explicar fórmulas, leis da física e
+                        lógica de programação através de analogias do cotidiano.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 LenteAI - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // 3D Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Add Particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1500;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.005,
+            color: '#00f2ff',
+            transparent: true,
+            opacity: 0.8
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Add a Wireframe Torus (Futuristic Centerpiece)
+        const geometry = new THREE.TorusGeometry(2, 0.6, 16, 100);
+        const material = new THREE.MeshBasicMaterial({ color: 0x7000ff, wireframe: true, transparent: true, opacity: 0.1 });
+        const torus = new THREE.Mesh(geometry, material);
+        scene.add(torus);
+
+        camera.position.z = 5;
+
+        // Mouse Movement Effect
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            torus.rotation.x += 0.001;
+            torus.rotation.y += 0.002;
+
+            particlesMesh.rotation.y = mouseX * 0.0001;
+            particlesMesh.rotation.x = -mouseY * 0.0001;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>
